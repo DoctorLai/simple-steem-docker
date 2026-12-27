@@ -20,6 +20,7 @@ load helper
 
 # Builds the website from a copy of its files, so that a test can change them.
 build_site() {
+    unset "${!GIT_@}" # In a Git hook, these variables point to the repository of the developer.
     export GIT_CONFIG_GLOBAL=/dev/null
     cp -R "$REPO"/{scripts,site} "$REPO"/*.md .
     ln -s "$REPO/node_modules" node_modules
@@ -47,6 +48,14 @@ build_site() {
             [[ "$link" != *"#"* ]] || grep -Fq "id=\"${link#*#}\"" "${target:-$page}"
         done < <(grep -oE 'href="[^":]+"' "$page" | cut -d'"' -f2)
     done
+}
+
+@test "the website leaves out only the badges and links at the top of the README" {
+    build_site
+    printf '\n<details>\n\nMore\n\n</details>\n' >>README.md
+    node scripts/build-site.mjs
+    grep -q '<h2 id="quick-start">' dist/site/index.html
+    run ! grep -q 'shields.io\|on GitHub Pages' dist/site/index.html
 }
 
 @test "ads can be turned off and need a valid client ID" {
