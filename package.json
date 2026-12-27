@@ -1,0 +1,47 @@
+{
+  "name": "simple-steem-docker",
+  "version": "2026.12.26",
+  "private": true,
+  "description": "Runs a Steem witness or RPC node in Docker with one Bash script. Node.js is only needed for development.",
+  "keywords": [
+    "steem",
+    "steemd",
+    "witness",
+    "docker",
+    "blockchain"
+  ],
+  "homepage": "https://github.com/doctorlai/simple-steem-docker#readme",
+  "bugs": {
+    "url": "https://github.com/doctorlai/simple-steem-docker/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/doctorlai/simple-steem-docker.git"
+  },
+  "license": "MIT",
+  "author": "DoctorLai",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "bash scripts/lint.sh",
+    "test": "bats --print-output-on-failure test",
+    "test:integration": "bats --print-output-on-failure test/integration",
+    "coverage": "node scripts/coverage.mjs",
+    "build": "bash scripts/build.sh",
+    "check": "npm run format:check && npm run lint && npm run coverage && npm run build",
+    "ci": "npm run check"
+  },
+  "devDependencies": {
+    "bats": "^1.13.0",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-report": "^3.0.1",
+    "istanbul-reports": "^3.2.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-sh": "^0.20.2",
+    "unbash": "^6.0.6"
+  }
+}

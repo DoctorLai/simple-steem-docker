@@ -1,0 +1,66 @@
+#!/bin/bash
+# Stands in for Docker in the unit tests. It logs its calls to $FAKE/calls. Each container is a file in
+# $FAKE/containers with its state: running, restarting or exited. $FAKE/images lists the local images.
+set -u
+echo "$*" >>"$FAKE/calls"
+
+fail() {
+    echo "Error response from daemon: $*" >&2
+    exit 1
+}
+
+last="${*: -1}"
+container="$FAKE/containers/$last"
+
+[ ! -e "$FAKE/daemon-down" ] || fail "the daemon is not running"
+if [[ "$*" == *--invalid* ]]; then
+    echo "unknown flag: --invalid" >&2
+    exit 125
+fi
+
+case "$1 ${2:-}" in
+    "ps "*)
+        for file in "$FAKE"/containers/*; do
+            [ -e "$file" ] || continue
+            [[ "$*" == *--all* || "$(cat "$file")" != "exited" ]] || continue
+            basename "$file"
+        done
+        ;;
+    "create "*)
+        echo exited >"$FAKE/containers/trial"
+        echo trial
+        ;;
+    "run "*)
+        if [[ "$*" =~ --name\ ([^ ]+) ]]; then
+            container="$FAKE/containers/${BASH_REMATCH[1]}"
+            echo exited >"$container"
+            [[ "$*" != *"-p 9999:"* ]] || fail "port is already allocated"
+            if [[ "$*" == *crash* ]]; then echo restarting; else echo running; fi >"$container"
+        fi
+        ;;
+    "start "*) echo running >"$container" ;;
+    "rename "*) mv "$FAKE/containers/$2" "$container" ;;
+    "stop "*)
+        [ -e "$container" ] || fail "No such container: $last"
+        echo exited >"$container"
+        # Like a lost SSH connection while the node stops.
+        [ -z "${HANG_UP:-}" ] || { kill -HUP "$PPID" && command -p sleep 0.2; }
+        echo "$last" || exit 141 # the real Docker also ends if it cannot print
+        ;;
+    "rm "*)
+        [ -e "$container" ] || fail "No such container: $last"
+        [[ "$2" == "-f" || "$(cat "$container")" == "exited" ]] || fail "container is running"
+        rm "$container"
+        ;;
+    "container inspect")
+        if [[ "$4" == *RestartCount* ]]; then echo "$(cat "$container") 0"; else cat "$container"; fi
+        ;;
+    "image inspect") grep -Fxq -- "$3" "$FAKE/images" || fail "No such image: $3" ;;
+    "pull "*)
+        [[ "$2" != *unknown* ]] || fail "pull access denied for $2"
+        echo "$2" >>"$FAKE/images"
+        ;;
+    "network inspect") [ -e "$FAKE/network-$3" ] || fail "network $3 not found" ;;
+    "network create") touch "$FAKE/network-$3" ;;
+    "port "*) cat "$FAKE/port" 2>/dev/null || fail "No public port published" ;;
+esac
