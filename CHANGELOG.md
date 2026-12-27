@@ -43,6 +43,7 @@ This tool is installed from its Git repository, so its versions are dates.
 - `DOCKER_EXTRA_ARGS` adds options to `docker run`, for example to limit the size of the log.
 - `status` shows how often Docker restarted the node.
 - A [Jussi example](examples/jussi) that is ready to run. It was a comment in `run.sh`.
+- A [website](https://doctorlai.github.io/simple-steem-docker/) with the documentation.
 - Tests, CI, and documentation for users and contributors.
 
 ### Changed

@@ -18,3 +18,24 @@ looks for the nodes of the network.
 
 The badges in the README are images from GitHub and [Shields.io](https://shields.io/). Both can see the
 IP address of whoever loads the images.
+
+## The website
+
+The [website](https://doctorlai.github.io/simple-steem-docker/) is hosted on GitHub Pages. GitHub logs
+the IP addresses of visitors, as described in the
+[GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+The website uses two Google services. They receive your IP address, information about your browser, and
+the address of the page:
+
+- **Google Analytics** uses cookies to count visits. To opt out, install the
+  [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout).
+- **Google AdSense** shows ads. Third-party vendors, including Google, use cookies to show ads based on
+  your earlier visits to this and other websites. Google's advertising cookies let Google and its
+  partners show ads based on these visits. To opt out of personalized ads, visit
+  [Google Ads Settings](https://adssettings.google.com/). To opt out of cookies from other vendors, visit
+  [aboutads.info](https://www.aboutads.info/choices/).
+
+Google explains
+[how it uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
+You can also block or delete cookies in your browser. The website works without them.

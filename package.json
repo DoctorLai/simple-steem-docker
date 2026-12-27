@@ -10,7 +10,7 @@
     "docker",
     "blockchain"
   ],
-  "homepage": "https://github.com/doctorlai/simple-steem-docker#readme",
+  "homepage": "https://doctorlai.github.io/simple-steem-docker/",
   "bugs": {
     "url": "https://github.com/doctorlai/simple-steem-docker/issues"
   },
@@ -32,7 +32,8 @@
     "test:integration": "bats --print-output-on-failure test/integration",
     "coverage": "node scripts/coverage.mjs",
     "build": "bash scripts/build.sh",
-    "check": "npm run format:check && npm run lint && npm run coverage && npm run build",
+    "build:site": "node scripts/build-site.mjs",
+    "check": "npm run format:check && npm run lint && npm run coverage && npm run build && npm run build:site",
     "ci": "npm run check"
   },
   "devDependencies": {
@@ -40,6 +41,8 @@
     "istanbul-lib-coverage": "^3.2.2",
     "istanbul-lib-report": "^3.0.1",
     "istanbul-reports": "^3.2.0",
+    "marked": "^18.4.4",
+    "marked-gfm-heading-id": "^4.1.5",
     "prettier": "^3.10.3",
     "prettier-plugin-sh": "^0.20.2",
     "unbash": "^6.0.6"

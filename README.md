@@ -1,6 +1,7 @@
 # Simple Steem Docker
 
 [![CI](https://github.com/doctorlai/simple-steem-docker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/doctorlai/simple-steem-docker/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fdoctorlai.github.io%2Fsimple-steem-docker%2F&label=website)](https://doctorlai.github.io/simple-steem-docker/)
 [![Docker pulls](https://img.shields.io/docker/pulls/justyy/steem?label=justyy%2Fsteem%20pulls&logo=docker&logoColor=white)](https://hub.docker.com/r/justyy/steem)
 [![License](https://img.shields.io/github/license/doctorlai/simple-steem-docker)](LICENSE)
 [![Privacy: no telemetry](https://img.shields.io/badge/privacy-no_telemetry-blue)](PRIVACY.md)
@@ -8,7 +9,7 @@
 [![Lint: ShellCheck](https://img.shields.io/badge/lint-ShellCheck-4EAA25?logo=gnubash&logoColor=white)](https://www.shellcheck.net/)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-Prettier-ff69b4?logo=prettier&logoColor=white)](https://prettier.io/)
 [![Node.js for development](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fsimple-steem-docker%2Fmain%2Fpackage.json&query=%24.engines.node&label=Node.js%20%28development%29&logo=nodedotjs&logoColor=white&color=339933)](CONTRIBUTING.md)
-[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-0969da)](https://deepwiki.com/doctorlai/simple-steem-docker)
+[Ask DeepWiki](https://deepwiki.com/doctorlai/simple-steem-docker)
 
 <details>
 <summary>Repository activity and languages</summary>
@@ -184,10 +185,10 @@ Public nodes come and go. `./run.sh check_nodes` shows which ones answer right n
 
 ## More
 
-- [SUPPORT.md](SUPPORT.md): solutions for common problems, and where to ask questions
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to change and test the script
-- [CHANGELOG.md](CHANGELOG.md): what is new
-- [SECURITY.md](SECURITY.md) and [PRIVACY.md](PRIVACY.md)
+- [Common problems](SUPPORT.md), and where to ask questions
+- [Changelog](CHANGELOG.md)
+- [How to contribute](CONTRIBUTING.md)
+- [Security](SECURITY.md) and [privacy](PRIVACY.md)
 
 Related projects: [SteemWitnessAutoSwitch](https://github.com/DoctorLai/SteemWitnessAutoSwitch) switches
 to a backup node if your witness misses blocks, [steem-load-balancer](https://github.com/DoctorLai/steem-load-balancer)

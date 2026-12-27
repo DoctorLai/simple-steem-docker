@@ -28,6 +28,7 @@ npm run check
 | `npm test`                 | Run the unit tests. They need no network and no Docker.                        |
 | `npm run coverage`         | Run the unit tests, and fail if they cover less than 80% of `run.sh`.          |
 | `npm run build`            | Create `dist/simple-steem-docker-<version>.zip` with all files for users.      |
+| `npm run build:site`       | Build the website in `dist/site`.                                              |
 | `npm run test:integration` | Test `run.sh` with the real Docker and `steemd`. This takes about two minutes. |
 
 ## Files
@@ -41,13 +42,28 @@ npm run check
 | `test/*.bats`                                 | Unit tests, written with [Bats](https://bats-core.readthedocs.io/). |
 | `test/fakes/`                                 | Programs that replace `docker` and `curl` in the unit tests.        |
 | `test/integration/`                           | Integration tests.                                                  |
-| `scripts/`                                    | Linting, coverage and the release archive.                          |
+| `scripts/`                                    | Linting, coverage, the release archive and the website.             |
+| `site/`                                       | Layout, page titles and ad settings of the website.                 |
 
 Except for `check_nodes`, `run.sh` must work without any other file, because some people download only
 the script.
 
 The integration tests start their own node without peers. They do not touch a node that is running on
 your computer.
+
+## Website
+
+The [website](https://doctorlai.github.io/simple-steem-docker/) shows `README.md`, `SUPPORT.md` and
+`PRIVACY.md`. After a merge to `main`, it is published automatically. To see your changes, open
+<http://localhost:8000> after these commands:
+
+```bash
+npm run build:site
+python3 -m http.server --directory dist/site 8000
+```
+
+`site/config.json` has the title and description of each page. It also turns Google
+AdSense on or off, and sets the client ID.
 
 ## Updating the node lists
 
