@@ -11,6 +11,8 @@
 [![Node.js for development](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fsimple-steem-docker%2Fmain%2Fpackage.json&query=%24.engines.node&label=Node.js%20%28development%29&logo=nodedotjs&logoColor=white&color=339933)](CONTRIBUTING.md)
 [Ask DeepWiki](https://deepwiki.com/doctorlai/simple-steem-docker)
 
+[Read the documentation on GitHub Pages](https://doctorlai.github.io/simple-steem-docker/).
+
 <details>
 <summary>Repository activity and languages</summary>
 
