@@ -40,8 +40,8 @@ const version = execFileSync('git', ['log', '-1', '--format=%cs (%h)'], { cwd: r
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 for (const page of pages) {
-  // The badges at the top of the README are for GitHub.
-  const text = read(page.source).replace(/\[!\[[\s\S]*<\/details>/, '');
+  // The badges and links at the top of the README are for GitHub.
+  const text = read(page.source).replace(/\[!\[[\s\S]*?<\/details>/, '');
   const values = {
     title: escape(page.title),
     description: escape(page.description),
