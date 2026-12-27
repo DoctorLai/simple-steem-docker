@@ -1,0 +1,24 @@
+#!/bin/bash
+# Stands in for curl in the unit tests. The URL decides what kind of server answers. For example, the head
+# block of https://age-70.example is 70 seconds old.
+url="${*: -1}"
+age=2
+if [[ "$url" =~ age-([0-9]+) ]]; then
+    age="${BASH_REMATCH[1]}"
+fi
+case "$url" in
+    https://get.docker.com)
+        echo 'echo "The installer runs."'
+        exit
+        ;;
+    *down*)
+        echo "curl: (7) Failed to connect" >&2
+        exit 7
+        ;;
+    *broken*)
+        echo '{"jsonrpc":"2.0","error":{"code":-32000,"message":"Unknown method"},"id":1}'
+        exit
+        ;;
+esac
+time="$(date -u -d "@$(($(date +%s) - age))" +%Y-%m-%dT%H:%M:%S)"
+echo '{"jsonrpc":"2.0","result":{"head_block_number":12345,"time":"'"$time"'"},"id":1}'

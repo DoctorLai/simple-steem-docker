@@ -1,0 +1,31 @@
+# Runs Jussi (https://github.com/steemit/jussi), a caching proxy, in front of the node.
+#
+# Start the node with run.sh first: it creates the network and answers in it as http://steemd:8091.
+# That address is in config.json. Then run "docker compose up -d" in this directory.
+
+services:
+  jussi:
+    image: steemit/jussi:latest
+    restart: always
+    ports:
+      - '8080:9000'
+    environment:
+      JUSSI_UPSTREAM_CONFIG_FILE: /app/config.json
+      JUSSI_REDIS_URL: redis://redis:6379
+    volumes:
+      - ./config.json:/app/config.json:ro
+    networks:
+      - steem-net
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:8-alpine
+    restart: always
+    networks:
+      - steem-net
+
+networks:
+  steem-net:
+    name: ${DOCKER_NETWORK:-steem-net}
+    external: true

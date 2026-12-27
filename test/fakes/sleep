@@ -1,0 +1,2 @@
+#!/bin/bash
+# Stands in for sleep in the unit tests, so that they do not wait.

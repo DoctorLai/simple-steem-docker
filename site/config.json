@@ -1,0 +1,28 @@
+{
+  "url": "https://doctorlai.github.io/simple-steem-docker/",
+  "adsense": {
+    "enabled": true,
+    "client": "ca-pub-5311181282559050"
+  },
+  "keywords": "Steem node, Steem witness, Steem RPC node, steemd, Steem Docker, Steem blockchain, seed node, cli_wallet, Jussi, Docker, Bash script",
+  "pages": [
+    {
+      "source": "README.md",
+      "path": "",
+      "title": "Run a Steem witness or RPC node in Docker | Simple Steem Docker",
+      "description": "Tutorial for running a Steem witness or RPC node in Docker with one Bash script: quick start, commands, settings, monitoring, wallet, updates, and Jussi."
+    },
+    {
+      "source": "SUPPORT.md",
+      "path": "support.html",
+      "title": "Common problems with a Steem node in Docker | Simple Steem Docker",
+      "description": "How to fix common problems of a Steem node in Docker: a damaged chain database, a lost wallet, a full disk, ports in use, missing images, and slow syncing."
+    },
+    {
+      "source": "PRIVACY.md",
+      "path": "privacy.html",
+      "title": "Privacy | Simple Steem Docker",
+      "description": "What the script and this website do with your data, how Google Analytics and Google AdSense use cookies, and how to opt out."
+    }
+  ]
+}

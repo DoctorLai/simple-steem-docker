@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="keywords" content="{{keywords}}" />
+    <link rel="canonical" href="{{url}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="{{url}}" />
+    <meta name="twitter:card" content="summary" />
+    <script async src="https://doctorlai.github.io/ga.js"></script>
+    {{adsense}}
+    <style>
+      :root {
+        color-scheme: light dark;
+        --surface: #f6f8fa;
+        --border: #d0d7de;
+        --link: #0645ad;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --surface: #252932;
+          --border: #4b515d;
+          --link: #ffde59;
+        }
+      }
+
+      body {
+        font:
+          1rem / 1.65 system-ui,
+          sans-serif;
+        margin: 2rem auto;
+        max-width: 56rem;
+        overflow-wrap: break-word;
+        padding: 0 1rem;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+      }
+
+      h2 {
+        margin-top: 2.5rem;
+      }
+
+      a,
+      a:visited {
+        color: var(--link);
+      }
+
+      code {
+        background: var(--surface);
+        border-radius: 0.25rem;
+        font-size: 0.875em;
+        padding: 0.1em 0.3em;
+      }
+
+      pre {
+        background: var(--surface);
+        border-radius: 0.35rem;
+        overflow-x: auto;
+        padding: 0.75rem 1rem;
+      }
+
+      pre code {
+        padding: 0;
+      }
+
+      table {
+        border-collapse: collapse;
+        display: block;
+        overflow-x: auto;
+      }
+
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 0.4rem 0.75rem;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 2.5rem;
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="./">Tutorial</a> · <a href="support.html">Common problems</a> ·
+      <a href="https://github.com/doctorlai/simple-steem-docker">GitHub</a>
+    </nav>
+    <main>{{content}}</main>
+    <footer>
+      <p>
+        This website uses Google Analytics and may show Google AdSense ads. Both use cookies. The
+        script itself has neither. <a href="privacy.html">Privacy policy</a> ·
+        <a href="https://adssettings.google.com/">Opt out of personalized ads</a>
+      </p>
+      <p>Version: {{version}}</p>
+    </footer>
+  </body>
+</html>

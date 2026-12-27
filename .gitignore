@@ -1,0 +1,13 @@
+# Settings of this computer
+.env
+
+# Files of a node, which can contain private keys, in case the data directory is in here
+/data/
+config.ini
+wallet.json
+
+node_modules/
+coverage/
+dist/
+*.log
+.DS_Store
